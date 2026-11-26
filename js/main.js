@@ -259,6 +259,55 @@
     onScroll();
   }
 
+  /* ---------------- 3D tilt on cards (pointer devices only) ---------------- */
+
+  function cardBaseTransform(card) {
+    return card.classList.contains("pricing-card--popular") ? "translateY(-10px) scale(1.015)" : "";
+  }
+
+  function initTilt() {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+    var cards = document.querySelectorAll(".service-card, .pricing-card, .why-card");
+    cards.forEach(function (card) {
+      var base = cardBaseTransform(card);
+
+      card.addEventListener("mousemove", function (e) {
+        var rect = card.getBoundingClientRect();
+        var px = (e.clientX - rect.left) / rect.width;
+        var py = (e.clientY - rect.top) / rect.height;
+        var rotateY = (px - 0.5) * 10;
+        var rotateX = (0.5 - py) * 10;
+        card.style.transform = base + " perspective(900px) rotateX(" + rotateX.toFixed(2) + "deg) rotateY(" + rotateY.toFixed(2) + "deg)";
+      });
+
+      card.addEventListener("mouseleave", function () {
+        card.style.transform = base;
+      });
+    });
+  }
+
+  /* ---------------- Hero illustration parallax ---------------- */
+
+  function initHeroParallax() {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+    var hero = document.querySelector(".hero");
+    var visual = document.querySelector(".hero__visual");
+    if (!hero || !visual) return;
+
+    hero.addEventListener("mousemove", function (e) {
+      var rect = hero.getBoundingClientRect();
+      var px = (e.clientX - rect.left) / rect.width - 0.5;
+      var py = (e.clientY - rect.top) / rect.height - 0.5;
+      visual.style.transform = "translate(" + (px * -14).toFixed(1) + "px, " + (py * -14).toFixed(1) + "px)";
+    });
+
+    hero.addEventListener("mouseleave", function () {
+      visual.style.transform = "";
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     applyLang(getLang());
     initLangToggle();
@@ -268,5 +317,7 @@
     initContactForm();
     markActiveNav();
     initHeaderScroll();
+    initTilt();
+    initHeroParallax();
   });
 })();
