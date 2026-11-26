@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="lang-ar">
+<head>
+<script>
+(function () {
+  var l = localStorage.getItem('frejna-lang') || 'ar';
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.className = 'lang-' + l;
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فريجنا | Marketing • Tech • Design</title>
+<meta name="description" data-ar="فريجنا وكالة إبداعية في الكويت متخصصة في التسويق والتقنية والتصميم: هوية بصرية، تصميم رقمي، فيديوهات بالذكاء الاصطناعي، نماذج تفاعلية، وتطوير مواقع." data-en="FREJNA is a Kuwait-based creative agency specializing in marketing, technology and design: branding, digital design, AI video, interactive prototypes, and website development." data-target="content" content="فريجنا وكالة إبداعية في الكويت متخصصة في التسويق والتقنية والتصميم.">
+<link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body data-title-ar="فريجنا | Marketing • Tech • Design" data-title-en="FREJNA | Marketing • Tech • Design">
+
+<!-- ========== HEADER ========== -->
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="nav__brand">
+      <img src="assets/images/logo.jpg" alt="FREJNA" class="nav__logo-img">
+      <span class="nav__brand-text">
+        <span class="nav__brand-name"><span class="ar">فريجنا</span><span class="en">FREJNA</span></span>
+        <span class="nav__brand-tag"><span class="ar">تسويق • تقنية • تصميم</span><span class="en">Marketing • Tech • Design</span></span>
+      </span>
+    </a>
+
+    <nav class="nav__links">
+      <a href="index.html" class="nav__link"><span class="ar">الرئيسية</span><span class="en">Home</span></a>
+      <a href="index.html#about" class="nav__link"><span class="ar">من نحن</span><span class="en">About</span></a>
+      <div class="nav__services">
+        <a href="index.html#services" class="nav__link"><span class="ar">خدماتنا</span><span class="en">Services</span></a>
+        <div class="nav__dropdown">
+          <a href="services/branding.html" class="nav__dropdown-link"><span class="ar">الهوية البصرية</span><span class="en">Branding & Identity</span></a>
+          <a href="services/design.html" class="nav__dropdown-link"><span class="ar">التصميم الجرافيكي والرقمي</span><span class="en">Graphic & Digital Design</span></a>
+          <a href="services/ai-videos.html" class="nav__dropdown-link"><span class="ar">إنتاج فيديو بالذكاء الاصطناعي</span><span class="en">AI Video Production</span></a>
+          <a href="services/prototypes.html" class="nav__dropdown-link"><span class="ar">النماذج التفاعلية</span><span class="en">Interactive Prototypes</span></a>
+          <a href="services/web-development.html" class="nav__dropdown-link"><span class="ar">تطوير المواقع</span><span class="en">Website Development</span></a>
+        </div>
+      </div>
+      <a href="index.html#portfolio" class="nav__link"><span class="ar">أعمالنا</span><span class="en">Portfolio</span></a>
+      <a href="index.html#contact" class="nav__link"><span class="ar">تواصل معنا</span><span class="en">Contact</span></a>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="lang-toggle" type="button" aria-label="Switch language">
+        <span class="lang-toggle__label">English</span>
+      </button>
+      <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="nav__mobile">
+    <a href="index.html" class="nav__mobile-link"><span class="ar">الرئيسية</span><span class="en">Home</span></a>
+    <a href="index.html#about" class="nav__mobile-link"><span class="ar">من نحن</span><span class="en">About</span></a>
+    <a href="index.html#services" class="nav__mobile-link"><span class="ar">خدماتنا</span><span class="en">Services</span></a>
+    <div class="nav__mobile-sub">
+      <a href="services/branding.html" class="nav__mobile-link"><span class="ar">— الهوية البصرية</span><span class="en">— Branding & Identity</span></a>
+      <a href="services/design.html" class="nav__mobile-link"><span class="ar">— التصميم الجرافيكي والرقمي</span><span class="en">— Graphic & Digital Design</span></a>
+      <a href="services/ai-videos.html" class="nav__mobile-link"><span class="ar">— إنتاج فيديو بالذكاء الاصطناعي</span><span class="en">— AI Video Production</span></a>
+      <a href="services/prototypes.html" class="nav__mobile-link"><span class="ar">— النماذج التفاعلية</span><span class="en">— Interactive Prototypes</span></a>
+      <a href="services/web-development.html" class="nav__mobile-link"><span class="ar">— تطوير المواقع</span><span class="en">— Website Development</span></a>
+    </div>
+    <a href="index.html#portfolio" class="nav__mobile-link"><span class="ar">أعمالنا</span><span class="en">Portfolio</span></a>
+    <a href="index.html#contact" class="nav__mobile-link"><span class="ar">تواصل معنا</span><span class="en">Contact</span></a>
+  </div>
+
+<main>
+
+<!-- ========== 01 HERO ========== -->
+<section class="hero">
+  <div class="container hero__grid">
+    <div>
+      <img src="assets/images/logo.jpg" alt="FREJNA" class="hero__logo">
+      <div class="hero__eyebrow"><span class="ar">تسويق • تقنية • تصميم</span><span class="en">Marketing • Tech • Design</span></div>
+      <h1 class="hero__title">
+        <span class="ar">نحوّل أفكارك إلى هويات وتجارب رقمية مميزة.</span>
+        <span class="en">We Turn Ideas Into Distinctive Brands &amp; Digital Experiences.</span>
+      </h1>
+      <p class="hero__desc">
+        <span class="ar">في فريجنا، نجمع بين الإبداع والتقنية والتصميم لنساعد الأفراد والشركات على بناء هويتهم وتطوير حضورهم الرقمي وتحويل أفكارهم إلى مشاريع واقعية.</span>
+        <span class="en">At FREJNA, we combine creativity, technology, and design to help individuals and businesses build their identities, strengthen their digital presence, and turn ideas into reality.</span>
+      </p>
+      <div class="hero__ctas">
+        <a href="#services" class="btn btn-primary"><span class="ar">استعرض خدماتنا</span><span class="en">Explore Services</span></a>
+        <a href="#contact" class="btn btn-outline"><span class="ar">ابدأ مشروعك</span><span class="en">Start a Project</span></a>
+      </div>
+    </div>
+
+    <div class="hero__visual">
+      <div class="hero__visual-arch">
+        <svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="archGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#A9D0F5" stop-opacity="0.95"/>
+              <stop offset="1" stop-color="#D7EAFB" stop-opacity="0.95"/>
+            </linearGradient>
+          </defs>
+          <path d="M0 420 V 230 Q 0 90 140 90 Q 280 90 280 230 V 420 Z" fill="url(#archGrad)" opacity="0.14"/>
+          <path d="M60 420 V 250 Q 60 140 160 140 Q 260 140 260 250 V 420 Z" fill="none" stroke="#A9D0F5" stroke-width="1.5" opacity="0.5"/>
+          <g opacity="0.9">
+            <path d="M110 420 V 260 Q 110 190 170 190 Q 230 190 230 260 V 420 Z" fill="#F5F8FC"/>
+            <rect x="150" y="225" width="18" height="26" rx="9" fill="#1E3A6E"/>
+            <rect x="178" y="225" width="18" height="26" rx="9" fill="#1E3A6E"/>
+            <rect x="155" y="300" width="50" height="120" fill="#142C50"/>
+            <rect x="163" y="318" width="34" height="56" rx="2" fill="#0E2140"/>
+            <circle cx="168" cy="346" r="1.6" fill="#A9D0F5"/>
+          </g>
+          <g stroke="#1E3A6E" stroke-width="2" opacity="0.6">
+            <line x1="90" y1="420" x2="90" y2="300"/>
+            <line x1="250" y1="420" x2="250" y2="300"/>
+          </g>
+          <g fill="#D7EAFB" opacity="0.5">
+            <path d="M330 60 Q 340 10 350 60 Q 360 20 365 65 Q 345 55 330 60Z"/>
+            <line x1="347" y1="65" x2="347" y2="130" stroke="#A9D0F5" stroke-width="2"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 02 ABOUT ========== -->
+<section class="section" id="about">
+  <div class="container about__grid">
+    <div class="about__art">
+      <img src="assets/images/logo.jpg" alt="FREJNA">
+    </div>
+    <div>
+      <span class="eyebrow"><span class="ar">من نحن</span><span class="en">About FREJNA</span></span>
+      <h2 class="section-title"><span class="ar">من نحن</span><span class="en">About FREJNA</span></h2>
+      <p class="section-desc">
+        <span class="ar">فريجنا وكالة إبداعية متخصصة في التسويق والتقنية والتصميم. نقدم حلولاً متكاملة تبدأ من بناء الهوية البصرية وتصميم المحتوى، وصولاً إلى إنتاج الفيديوهات بالذكاء الاصطناعي وتطوير المواقع والتجارب الرقمية التفاعلية.</span>
+        <span class="en">FREJNA is a creative agency specializing in marketing, technology, and design. We provide integrated solutions ranging from brand identity and digital content to AI-powered video production, interactive prototypes, and website development.</span>
+      </p>
+      <p class="section-desc" style="margin-top:14px;">
+        <span class="ar">نؤمن بأن كل فكرة تستحق أن تظهر بأفضل صورة، ونعمل على تحويلها إلى تجربة احترافية تجمع بين الإبداع والوظيفة والجودة.</span>
+        <span class="en">Our goal is to transform ideas into professional digital experiences through creativity, functionality, and quality.</span>
+      </p>
+
+      <div class="about__pillars">
+        <div class="about__pillar">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <strong><span class="ar">تسويق</span><span class="en">Marketing</span></strong>
+        </div>
+        <div class="about__pillar">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="12" y1="1" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="23"/><line x1="1" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="23" y2="12"/></svg>
+          <strong><span class="ar">تقنية</span><span class="en">Tech</span></strong>
+        </div>
+        <div class="about__pillar">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="8" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.1" fill="currentColor" stroke="none"/></svg>
+          <strong><span class="ar">تصميم</span><span class="en">Design</span></strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 03 SERVICES OVERVIEW ========== -->
+<section class="section section--soft" id="services">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="eyebrow"><span class="ar">خدماتنا</span><span class="en">Our Services</span></span>
+      <h2 class="section-title"><span class="ar">كل ما يحتاجه مشروعك، في مكان واحد</span><span class="en">Everything Your Project Needs, In One Place</span></h2>
+      <p class="section-desc"><span class="ar">خمس فئات خدمات أساسية، لكل منها تفاصيلها وأسعارها الكاملة.</span><span class="en">Five core service categories, each with full details and transparent pricing.</span></p>
+    </div>
+
+    <div class="services-grid">
+
+      <a href="services/branding.html" class="service-card">
+        <div class="service-card__icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="8" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.1" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <div class="service-card__number">01</div>
+        <h3 class="service-card__title"><span class="ar">الهوية البصرية</span><span class="en">Branding &amp; Identity</span></h3>
+        <p class="service-card__desc">
+          <span class="ar">نبني هويات بصرية تعكس شخصية مشروعك وتمنحه حضوراً مميزاً واحترافياً.</span>
+          <span class="en">We build visual identities that reflect your brand's character and give it a distinctive, professional presence.</span>
+        </p>
+        <div class="service-card__price"><span class="ar">يبدأ من 50 د.ك</span><span class="en">From 50 KD</span></div>
+        <div class="service-card__link">
+          <span class="ar">عرض التفاصيل</span><span class="en">View Details</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+        </div>
+      </a>
+
+      <a href="services/design.html" class="service-card">
+        <div class="service-card__icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <div class="service-card__number">02</div>
+        <h3 class="service-card__title"><span class="ar">التصميم الجرافيكي والرقمي</span><span class="en">Graphic &amp; Digital Design</span></h3>
+        <p class="service-card__desc">
+          <span class="ar">نصمم محتوى بصرياً احترافياً يساعد علامتك التجارية على التواصل مع جمهورها بشكل جذاب ومتناسق.</span>
+          <span class="en">We design professional visual content that helps your brand connect with its audience in an engaging, consistent way.</span>
+        </p>
+        <div class="service-card__price"><span class="ar">يبدأ من 6 د.ك</span><span class="en">From 6 KD</span></div>
+        <div class="service-card__link">
+          <span class="ar">عرض التفاصيل</span><span class="en">View Details</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+        </div>
+      </a>
+
+      <a href="services/ai-videos.html" class="service-card">
+        <div class="service-card__icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <div class="service-card__number">03</div>
+        <h3 class="service-card__title"><span class="ar">إنتاج فيديو بالذكاء الاصطناعي</span><span class="en">AI Video Production</span></h3>
+        <p class="service-card__desc">
+          <span class="ar">نحوّل أفكارك إلى فيديوهات إبداعية باستخدام تقنيات الذكاء الاصطناعي تناسب حملاتك التسويقية.</span>
+          <span class="en">We turn your ideas into creative AI-powered videos tailored to your brand and marketing campaigns.</span>
+        </p>
+        <div class="service-card__price"><span class="ar">يبدأ من 30 د.ك</span><span class="en">From 30 KD</span></div>
+        <div class="service-card__link">
+          <span class="ar">عرض التفاصيل</span><span class="en">View Details</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+        </div>
+      </a>
+
+      <a href="services/prototypes.html" class="service-card">
+        <div class="service-card__icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><polyline points="3.3 7 12 12 20.7 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg>
+        </div>
+        <div class="service-card__number">04</div>
+        <h3 class="service-card__title"><span class="ar">النماذج التفاعلية</span><span class="en">Interactive Prototypes</span></h3>
+        <p class="service-card__desc">
+          <span class="ar">حوّل فكرة تطبيقك أو موقعك إلى نموذج تفاعلي يمكنك تجربته قبل البدء بالبرمجة الفعلية.</span>
+          <span class="en">Turn your app or website idea into an interactive prototype you can experience before real development begins.</span>
+        </p>
+        <div class="service-card__price"><span class="ar">يبدأ من 89 د.ك</span><span class="en">From 89 KD</span></div>
+        <div class="service-card__link">
+          <span class="ar">عرض التفاصيل</span><span class="en">View Details</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+        </div>
+      </a>
+
+      <a href="services/web-development.html" class="service-card">
+        <div class="service-card__icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <div class="service-card__number">05</div>
+        <h3 class="service-card__title"><span class="ar">تطوير المواقع</span><span class="en">Website Development</span></h3>
+        <p class="service-card__desc">
+          <span class="ar">تصميم وبرمجة مواقع احترافية تجمع بين الأداء والتصميم وسهولة الاستخدام.</span>
+          <span class="en">Professional websites that combine performance, design, and usability.</span>
+        </p>
+        <div class="service-card__price"><span class="ar">يبدأ من 149 د.ك</span><span class="en">From 149 KD</span></div>
+        <div class="service-card__link">
+          <span class="ar">عرض التفاصيل</span><span class="en">View Details</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== 04 PORTFOLIO ========== -->
+<section class="section" id="portfolio">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow"><span class="ar">أعمالنا</span><span class="en">Selected Works</span></span>
+      <h2 class="section-title"><span class="ar">أعمالنا</span><span class="en">Selected Works</span></h2>
+      <p class="section-desc"><span class="ar">مجموعة من المشاريع والأعمال الإبداعية التي نعمل على تطويرها وتنفيذها.</span><span class="en">A collection of the creative projects we're developing and delivering.</span></p>
+    </div>
+
+    <div class="portfolio-filters">
+      <button class="filter-btn is-active" type="button"><span class="ar">الكل</span><span class="en">All</span></button>
+      <button class="filter-btn" type="button"><span class="ar">الهوية البصرية</span><span class="en">Branding</span></button>
+      <button class="filter-btn" type="button"><span class="ar">التصميم</span><span class="en">Design</span></button>
+      <button class="filter-btn" type="button"><span class="ar">فيديوهات الذكاء الاصطناعي</span><span class="en">AI Videos</span></button>
+      <button class="filter-btn" type="button"><span class="ar">المواقع</span><span class="en">Websites</span></button>
+      <button class="filter-btn" type="button"><span class="ar">النماذج التفاعلية</span><span class="en">Prototypes</span></button>
+    </div>
+
+    <div class="portfolio-empty">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/><circle cx="19" cy="5" r="1" fill="currentColor" stroke="none"/></svg>
+      <div class="portfolio-empty__title"><span class="ar">نعمل حالياً على مشاريعنا الأولى</span><span class="en">We're currently working on our first projects</span></div>
+      <p class="portfolio-empty__desc"><span class="ar">قريباً، ستشاهدون أعمالنا هنا.</span><span class="en">Our work will be showcased here soon.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 05 WHY FREJNA ========== -->
+<section class="section section--soft">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="eyebrow"><span class="ar">لماذا فريجنا</span><span class="en">Why FREJNA</span></span>
+      <h2 class="section-title"><span class="ar">لماذا فريجنا؟</span><span class="en">Why FREJNA?</span></h2>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-card__num">01</div>
+        <div class="why-card__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </div>
+        <h3 class="why-card__title"><span class="ar">كل شيء في مكان واحد</span><span class="en">All in One Place</span></h3>
+        <p class="why-card__desc"><span class="ar">كل احتياجات مشروعك الإبداعية والتقنية في مكان واحد.</span><span class="en">All your project's creative and technical needs, under one roof.</span></p>
+      </div>
+      <div class="why-card">
+        <div class="why-card__num">02</div>
+        <div class="why-card__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <h3 class="why-card__title"><span class="ar">تفكير إبداعي</span><span class="en">Creative Thinking</span></h3>
+        <p class="why-card__desc"><span class="ar">أفكار إبداعية وحلول مصممة لتناسب أهدافك.</span><span class="en">Creative ideas and solutions tailored to fit your goals.</span></p>
+      </div>
+      <div class="why-card">
+        <div class="why-card__num">03</div>
+        <div class="why-card__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="12" y1="1" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="23"/><line x1="1" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="23" y2="12"/></svg>
+        </div>
+        <h3 class="why-card__title"><span class="ar">تقنية حديثة</span><span class="en">Modern Technology</span></h3>
+        <p class="why-card__desc"><span class="ar">نستخدم أحدث التقنيات والأدوات لتطوير حلول فعالة.</span><span class="en">We use the latest technologies and tools to build effective solutions.</span></p>
+      </div>
+      <div class="why-card">
+        <div class="why-card__num">04</div>
+        <div class="why-card__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 2 22 12 13 21 3 11 3 3"/><circle cx="7.5" cy="7.5" r="1.3" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <h3 class="why-card__title"><span class="ar">أسعار واضحة</span><span class="en">Clear Pricing</span></h3>
+        <p class="why-card__desc"><span class="ar">أسعار واضحة وخدمات محددة دون تعقيد.</span><span class="en">Clear pricing and well-defined services, without complication.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 06 CONTACT ========== -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="eyebrow"><span class="ar">تواصل معنا</span><span class="en">Get in Touch</span></span>
+      <h2 class="section-title"><span class="ar">خلنا نبدأ مشروعك</span><span class="en">Let's Build Something Together</span></h2>
+      <p class="section-desc"><span class="ar">عندك فكرة أو مشروع يحتاج إلى تطوير؟ تواصل معنا ودعنا نساعدك في تحويله إلى واقع.</span><span class="en">Have an idea or a project that needs development? Reach out and let's help turn it into reality.</span></p>
+    </div>
+
+    <div class="contact__grid">
+      <div class="contact__info-card">
+        <h3 class="contact__info-title"><span class="ar">ماذا يحدث بعد الإرسال؟</span><span class="en">What happens next?</span></h3>
+        <p class="contact__info-desc"><span class="ar">نراجع كل طلب بعناية قبل الرد عليك بخطوات واضحة.</span><span class="en">We review every request carefully before getting back to you with clear next steps.</span></p>
+        <div class="contact__info-row">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+          <span><span class="ar">رد خلال 1-2 يوم عمل</span><span class="en">We reply within 1-2 business days</span></span>
+        </div>
+        <div class="contact__info-row">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span><span class="ar">مكالمة قصيرة لفهم مشروعك</span><span class="en">A short call to understand your project</span></span>
+        </div>
+        <div class="contact__info-row">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+          <span><span class="ar">عرض سعر واضح ومفصل</span><span class="en">A clear, detailed proposal</span></span>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contact-form" data-endpoint="https://formspree.io/f/YOUR_FORM_ID" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="full_name"><span class="ar">الاسم الكامل</span><span class="en">Full Name</span><span class="req">*</span></label>
+            <input class="form-input" type="text" id="full_name" name="full_name" data-required
+              data-ar="مثال: محمد العتيبي" data-en="e.g. John Smith" data-target="placeholder">
+            <span class="form-error"><span class="ar">يرجى إدخال الاسم الكامل</span><span class="en">Please enter your full name</span></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email"><span class="ar">البريد الإلكتروني</span><span class="en">Email Address</span><span class="req">*</span></label>
+            <input class="form-input" type="email" id="email" name="email" data-required
+              data-ar="example@email.com" data-en="example@email.com" data-target="placeholder">
+            <span class="form-error"><span class="ar">يرجى إدخال بريد إلكتروني صحيح</span><span class="en">Please enter a valid email address</span></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="phone"><span class="ar">رقم الهاتف</span><span class="en">Phone Number</span><span class="req">*</span></label>
+            <input class="form-input" type="tel" id="phone" name="phone" data-required
+              data-ar="+965 ..." data-en="+965 ..." data-target="placeholder">
+            <span class="form-error"><span class="ar">يرجى إدخال رقم الهاتف</span><span class="en">Please enter your phone number</span></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="company"><span class="ar">اسم الشركة / العلامة التجارية</span><span class="en">Company / Brand Name</span> <span style="font-weight:400;color:var(--ink-soft);">(<span class="ar">اختياري</span><span class="en">Optional</span>)</span></label>
+            <input class="form-input" type="text" id="company" name="company"
+              data-ar="اختياري" data-en="Optional" data-target="placeholder">
+          </div>
+          <div class="form-group form-group--full">
+            <label class="form-label" for="service"><span class="ar">الخدمة المطلوبة</span><span class="en">Service Required</span><span class="req">*</span></label>
+            <select class="form-select" id="service" name="service" data-required>
+              <option value="" data-ar="اختر خدمة" data-en="Select a service">Select a service</option>
+              <option value="branding" data-ar="الهوية البصرية" data-en="Branding">Branding</option>
+              <option value="design" data-ar="التصميم" data-en="Designing">Designing</option>
+              <option value="ai-videos" data-ar="فيديوهات الذكاء الاصطناعي" data-en="AI Videos">AI Videos</option>
+              <option value="prototypes" data-ar="النماذج التفاعلية" data-en="Interactive Prototypes">Interactive Prototypes</option>
+              <option value="web-development" data-ar="تطوير المواقع" data-en="Website Development">Website Development</option>
+              <option value="other" data-ar="أخرى" data-en="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group form-group--full">
+            <label class="form-label" for="description"><span class="ar">وصف المشروع</span><span class="en">Project Description</span><span class="req">*</span></label>
+            <textarea class="form-textarea" id="description" name="description" data-required
+              data-ar="أخبرنا عن فكرتك أو مشروعك بإيجاز" data-en="Tell us briefly about your idea or project" data-target="placeholder"></textarea>
+            <span class="form-error"><span class="ar">يرجى وصف مشروعك</span><span class="en">Please describe your project</span></span>
+          </div>
+          <div class="form-group form-group--full">
+            <label class="form-label" for="budget"><span class="ar">الميزانية التقديرية</span><span class="en">Estimated Budget</span> <span style="font-weight:400;color:var(--ink-soft);">(<span class="ar">اختياري</span><span class="en">Optional</span>)</span></label>
+            <input class="form-input" type="text" id="budget" name="budget"
+              data-ar="مثال: 300 - 500 د.ك" data-en="e.g. 300 - 500 KD" data-target="placeholder">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block"><span class="ar">أرسل طلبك</span><span class="en">Send Inquiry</span></button>
+        <p class="form-status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 07 SOCIAL ========== -->
+<section class="section section--soft">
+  <div class="container text-center">
+    <span class="eyebrow"><span class="ar">تابعنا</span><span class="en">Follow Us</span></span>
+    <h2 class="section-title"><span class="ar">تابع فريجنا</span><span class="en">Follow FREJNA</span></h2>
+    <p class="section-desc" style="margin:0 auto 36px;max-width:520px;"><span class="ar">تابعنا للاطلاع على أحدث أعمالنا ومشاريعنا وتحديثاتنا.</span><span class="en">Follow us for our latest work, projects, and updates.</span></p>
+
+    <!-- Placeholder links — replace with FREJNA's real profile URLs once accounts are live. -->
+    <div class="social-grid">
+      <a href="#" class="social-icon" aria-label="Instagram">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        Instagram
+      </a>
+      <a href="#" class="social-icon" aria-label="TikTok">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="7" cy="18" r="3"/><line x1="10" y1="18" x2="10" y2="4"/><line x1="10" y1="4" x2="16" y2="6"/></svg>
+        TikTok
+      </a>
+      <a href="#" class="social-icon" aria-label="Snapchat">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        Snapchat
+      </a>
+      <a href="#" class="social-icon" aria-label="X">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg>
+        X
+      </a>
+      <a href="#" class="social-icon" aria-label="WhatsApp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="8"/><polygon points="8 19 6 23 11 20" fill="currentColor" stroke="none"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand">
+          <img src="assets/images/logo.jpg" alt="FREJNA">
+          <span>
+            <span class="footer__brand-name" style="display:block;"><span class="ar">فريجنا</span><span class="en">FREJNA</span></span>
+            <span class="footer__brand-tag"><span class="ar">تسويق • تقنية • تصميم</span><span class="en">Marketing • Tech • Design</span></span>
+          </span>
+        </div>
+        <p class="footer__desc"><span class="ar">وكالة إبداعية كويتية تجمع بين التسويق والتقنية والتصميم.</span><span class="en">A Kuwait-based creative agency combining marketing, technology, and design.</span></p>
+      </div>
+      <div>
+        <div class="footer__title"><span class="ar">روابط سريعة</span><span class="en">Quick Links</span></div>
+        <ul class="footer__links">
+          <li><a href="index.html"><span class="ar">الرئيسية</span><span class="en">Home</span></a></li>
+          <li><a href="index.html#about"><span class="ar">من نحن</span><span class="en">About</span></a></li>
+          <li><a href="index.html#services"><span class="ar">خدماتنا</span><span class="en">Services</span></a></li>
+          <li><a href="index.html#portfolio"><span class="ar">أعمالنا</span><span class="en">Portfolio</span></a></li>
+          <li><a href="index.html#contact"><span class="ar">تواصل معنا</span><span class="en">Contact</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__title"><span class="ar">الخدمات</span><span class="en">Services</span></div>
+        <ul class="footer__links">
+          <li><a href="services/branding.html"><span class="ar">الهوية البصرية</span><span class="en">Branding</span></a></li>
+          <li><a href="services/design.html"><span class="ar">التصميم</span><span class="en">Designing</span></a></li>
+          <li><a href="services/ai-videos.html"><span class="ar">فيديوهات الذكاء الاصطناعي</span><span class="en">AI Videos</span></a></li>
+          <li><a href="services/prototypes.html"><span class="ar">النماذج التفاعلية</span><span class="en">Interactive Prototypes</span></a></li>
+          <li><a href="services/web-development.html"><span class="ar">تطوير المواقع</span><span class="en">Website Development</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__title"><span class="ar">تواصل</span><span class="en">Connect</span></div>
+        <div class="footer__social">
+          <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="7" cy="18" r="3"/><line x1="10" y1="18" x2="10" y2="4"/></svg></a>
+          <a href="#" aria-label="Snapchat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="5"/></svg></a>
+          <a href="#" aria-label="X"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="8"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span><span class="ar">© 2026 فريجنا. جميع الحقوق محفوظة.</span><span class="en">© 2026 FREJNA. All Rights Reserved.</span></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js?v=3"></script>
+</body>
+</html>
