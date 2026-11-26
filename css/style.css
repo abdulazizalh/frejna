@@ -788,6 +788,55 @@ html[dir="rtl"] .service-card__link svg { transform: rotate(180deg); }
 
 .portfolio-empty__desc { color: var(--ink-soft); font-size: 15px; max-width: 420px; margin: 0 auto; }
 
+/* ---------- Portfolio cards (real projects, added via the admin dashboard) ---------- */
+.portfolio-grid {
+  display: none; /* switched to grid by JS once real projects exist */
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.portfolio-card {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  background: var(--white);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.portfolio-card:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-xl);
+}
+
+.portfolio-card__image {
+  aspect-ratio: 4 / 3;
+  background-color: var(--bg-soft);
+  background-size: cover;
+  background-position: center;
+}
+
+.portfolio-card__body { padding: 22px 24px; }
+
+.portfolio-card__category {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  background: var(--sky-light);
+  padding: 5px 12px;
+  border-radius: 100px;
+  margin-bottom: 12px;
+}
+
+.portfolio-card__title { font-size: 17px; font-weight: 800; color: var(--navy-deep); }
+.portfolio-card__client { font-size: 13.5px; color: var(--ink-soft); margin-top: 6px; }
+
+@media (max-width: 1040px) { .portfolio-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 680px) { .portfolio-grid { grid-template-columns: 1fr; } }
+
 /* ---------- Clients / brand network (home) ---------- */
 .clients-visual {
   display: flex;
@@ -826,6 +875,31 @@ html[dir="rtl"] .service-card__link svg { transform: rotate(180deg); }
   font-size: 22px;
   font-weight: 300;
 }
+
+.client-slot--logo {
+  border-style: solid;
+  border-color: var(--line);
+  background: var(--white);
+  animation: none;
+  padding: 16px;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.client-slot--logo:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-m);
+  border-color: var(--line-strong);
+}
+
+.client-slot--logo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: grayscale(1) opacity(0.75);
+  transition: filter 0.2s var(--ease);
+}
+
+.client-slot--logo:hover img { filter: grayscale(0) opacity(1); }
 
 @keyframes client-shimmer {
   0%, 100% { background-position: 0% 0; }

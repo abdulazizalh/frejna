@@ -1,0 +1,128 @@
+/* FREJNA admin dashboard — layout on top of the site's own design system */
+
+body { background: var(--bg-soft); min-height: 100vh; }
+
+.admin-shell { max-width: 1100px; margin: 0 auto; padding: 32px 24px 80px; }
+
+/* ---------- Login screen ---------- */
+.admin-login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.admin-login__card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-l);
+  padding: 40px 32px;
+  text-align: center;
+}
+
+.admin-login__logo { width: 56px; height: 56px; border-radius: var(--radius-m); margin: 0 auto 20px; }
+.admin-login__title { font-size: 20px; font-weight: 800; color: var(--navy-deep); margin-bottom: 6px; }
+.admin-login__sub { font-size: 13.5px; color: var(--ink-soft); margin-bottom: 28px; }
+.admin-login__card .form-group { text-align: start; }
+
+/* ---------- Dashboard chrome ---------- */
+.admin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.admin-header__brand { display: flex; align-items: center; gap: 12px; }
+.admin-header__brand img { width: 40px; height: 40px; border-radius: var(--radius-s); }
+.admin-header__title { font-weight: 800; color: var(--navy-deep); font-size: 17px; }
+.admin-header__sub { font-size: 12.5px; color: var(--ink-soft); }
+
+.admin-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.admin-tab {
+  padding: 10px 20px;
+  border-radius: 100px;
+  border: 1px solid var(--line-strong);
+  background: var(--white);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.admin-tab.is-active { background: var(--navy); border-color: var(--navy); color: var(--white); }
+
+.admin-panel { display: none; }
+.admin-panel.is-active { display: block; }
+
+.admin-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  padding: 28px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-s);
+}
+
+.admin-card__title { font-size: 16px; font-weight: 800; color: var(--navy-deep); margin-bottom: 18px; }
+
+.admin-row-group { margin-bottom: 28px; }
+.admin-row-group__title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.admin-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  margin-bottom: 10px;
+  background: var(--bg-soft);
+}
+
+.admin-item__main { flex: 1; }
+.admin-item__title { font-weight: 700; color: var(--navy-deep); font-size: 14.5px; }
+.admin-item__meta { font-size: 12.5px; color: var(--ink-soft); margin-top: 3px; }
+.admin-item__thumb { width: 56px; height: 56px; border-radius: var(--radius-s); object-fit: cover; background: var(--white); border: 1px solid var(--line); flex-shrink: 0; }
+.admin-item__actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+.admin-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.admin-form-grid .form-group--full { grid-column: 1 / -1; }
+
+.admin-checkbox { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--navy-deep); }
+.admin-checkbox input { width: 16px; height: 16px; }
+
+.admin-help { font-size: 12px; color: var(--ink-soft); margin-top: 6px; }
+
+.admin-status { font-size: 13.5px; font-weight: 600; margin-top: 14px; display: none; }
+.admin-status.is-visible { display: block; }
+.admin-status.is-error { color: #A5312A; }
+.admin-status.is-success { color: #1E7A46; }
+
+.admin-thumb-preview { width: 90px; height: 90px; border-radius: var(--radius-m); border: 1px solid var(--line); object-fit: cover; background: var(--bg-soft); margin-top: 10px; }
+
+.admin-empty { color: var(--ink-soft); font-size: 13.5px; padding: 12px 0; }
+
+@media (max-width: 680px) {
+  .admin-form-grid { grid-template-columns: 1fr; }
+  .admin-item { flex-direction: column; }
+}

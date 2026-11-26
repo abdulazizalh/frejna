@@ -119,7 +119,7 @@
       <h2 class="section-title"><span class="ar">باقات النماذج التفاعلية</span><span class="en">Prototype Packages</span></h2>
     </div>
 
-    <div class="pricing-grid">
+    <div class="pricing-grid" id="pricing-main">
 
       <div class="pricing-card">
         <div class="pricing-card__name"><span class="ar">بيسك</span><span class="en">Basic</span></div>
@@ -234,5 +234,18 @@
 </footer>
 
 <script src="../js/main.js?v=5"></script>
+
+<!-- Live pricing (managed from /admin) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-config.js"></script>
+<script src="../js/live-content.js?v=1"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    if (!window.FrejnaLive) return;
+    window.FrejnaLive.renderPricing("prototypes", {
+      main: document.getElementById("pricing-main")
+    }, "../index.html?service=prototypes#contact");
+  });
+</script>
 </body>
 </html>

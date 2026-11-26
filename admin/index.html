@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>FREJNA Admin</title>
+<link rel="icon" type="image/jpeg" href="../assets/images/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- ========== LOGIN ========== -->
+<div class="admin-login" id="login-screen">
+  <div class="admin-login__card">
+    <img src="../assets/images/logo.jpg" alt="FREJNA" class="admin-login__logo">
+    <div class="admin-login__title">FREJNA Admin</div>
+    <p class="admin-login__sub">Sign in to manage pricing, portfolio and client logos.</p>
+    <form id="login-form">
+      <div class="form-group">
+        <label class="form-label" for="login-email">Email</label>
+        <input class="form-input" type="email" id="login-email" required autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="login-password">Password</label>
+        <input class="form-input" type="password" id="login-password" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+      <p class="admin-status" id="login-status"></p>
+    </form>
+  </div>
+</div>
+
+<!-- ========== DASHBOARD ========== -->
+<div class="admin-shell" id="dashboard-screen" style="display:none;">
+  <div class="admin-header">
+    <div class="admin-header__brand">
+      <img src="../assets/images/logo.jpg" alt="FREJNA">
+      <div>
+        <div class="admin-header__title">FREJNA Admin</div>
+        <div class="admin-header__sub" id="admin-user-email"></div>
+      </div>
+    </div>
+    <button class="btn btn-outline btn-sm" id="logout-btn">Log Out</button>
+  </div>
+
+  <div class="admin-tabs">
+    <button class="admin-tab is-active" data-tab="pricing">Pricing</button>
+    <button class="admin-tab" data-tab="portfolio">Portfolio</button>
+    <button class="admin-tab" data-tab="logos">Client Logos</button>
+  </div>
+
+  <!-- ---------- PRICING TAB ---------- -->
+  <div class="admin-panel is-active" id="panel-pricing">
+    <div class="admin-card">
+      <div class="admin-card__title">Which page's pricing?</div>
+      <div class="form-group">
+        <select class="form-select" id="pricing-page-select">
+          <option value="branding">Branding &amp; Identity</option>
+          <option value="design">Graphic &amp; Digital Design</option>
+          <option value="ai-videos">AI Video Production</option>
+          <option value="prototypes">Interactive Prototypes</option>
+          <option value="web-development">Website Development</option>
+        </select>
+      </div>
+      <div id="pricing-list"></div>
+    </div>
+
+    <div class="admin-card">
+      <div class="admin-card__title" id="pricing-form-title">Add a pricing item</div>
+      <form id="pricing-form">
+        <input type="hidden" id="pricing-id">
+        <div class="admin-form-grid">
+          <div class="form-group">
+            <label class="form-label">Section</label>
+            <select class="form-select" id="pricing-section">
+              <option value="main">Main list</option>
+              <option value="packages">Monthly packages (Design page)</option>
+              <option value="games">Web games (Web Development page)</option>
+              <option value="addons">Add-ons (Web Development page)</option>
+            </select>
+            <p class="admin-help">Most pages only use "Main list". Pick the matching option for the special sections.</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Sort order</label>
+            <input class="form-input" type="number" id="pricing-sort" value="1">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Title (Arabic)</label>
+            <input class="form-input" type="text" id="pricing-title-ar" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Title (English)</label>
+            <input class="form-input" type="text" id="pricing-title-en" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Short description (Arabic)</label>
+            <input class="form-input" type="text" id="pricing-desc-ar">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Short description (English)</label>
+            <input class="form-input" type="text" id="pricing-desc-en">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Price to display (Arabic)</label>
+            <input class="form-input" type="text" id="pricing-price-ar" placeholder="e.g. 50 د.ك" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Price to display (English)</label>
+            <input class="form-input" type="text" id="pricing-price-en" placeholder="e.g. 50 KD" required>
+          </div>
+          <div class="form-group form-group--full">
+            <label class="admin-checkbox"><input type="checkbox" id="pricing-popular"> Mark as "Most Popular"</label>
+          </div>
+          <div class="form-group form-group--full">
+            <label class="form-label">Package features (only for Branding / package-style cards)</label>
+            <textarea class="form-textarea" id="pricing-features" rows="4" placeholder="One per line, Arabic :: English&#10;مثال: جولة تعديل واحدة :: One round of revisions"></textarea>
+            <p class="admin-help">Leave empty for a simple price line. One feature per line, written as: Arabic text :: English text</p>
+          </div>
+        </div>
+        <div style="display:flex; gap:12px; margin-top:20px;">
+          <button type="submit" class="btn btn-primary">Save</button>
+          <button type="button" class="btn btn-outline" id="pricing-cancel">Clear / New Item</button>
+        </div>
+        <p class="admin-status" id="pricing-status"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ---------- PORTFOLIO TAB ---------- -->
+  <div class="admin-panel" id="panel-portfolio">
+    <div class="admin-card">
+      <div class="admin-card__title">Portfolio projects</div>
+      <div id="portfolio-list"></div>
+    </div>
+
+    <div class="admin-card">
+      <div class="admin-card__title" id="portfolio-form-title">Add a project</div>
+      <form id="portfolio-form">
+        <input type="hidden" id="portfolio-id">
+        <div class="admin-form-grid">
+          <div class="form-group">
+            <label class="form-label">Project name (Arabic)</label>
+            <input class="form-input" type="text" id="portfolio-name-ar" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Project name (English)</label>
+            <input class="form-input" type="text" id="portfolio-name-en" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Client name (optional)</label>
+            <input class="form-input" type="text" id="portfolio-client">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select class="form-select" id="portfolio-category">
+              <option value="branding">Branding</option>
+              <option value="design">Design</option>
+              <option value="ai-videos">AI Videos</option>
+              <option value="websites">Websites</option>
+              <option value="prototypes">Prototypes</option>
+            </select>
+          </div>
+          <div class="form-group form-group--full">
+            <label class="form-label">Cover image</label>
+            <input class="form-input" type="file" id="portfolio-image" accept="image/*">
+            <img id="portfolio-image-preview" class="admin-thumb-preview" style="display:none;">
+            <input type="hidden" id="portfolio-image-url">
+          </div>
+          <div class="form-group form-group--full">
+            <label class="form-label">Description (Arabic, optional)</label>
+            <textarea class="form-textarea" id="portfolio-desc-ar" rows="2"></textarea>
+          </div>
+          <div class="form-group form-group--full">
+            <label class="form-label">Description (English, optional)</label>
+            <textarea class="form-textarea" id="portfolio-desc-en" rows="2"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">External link (optional)</label>
+            <input class="form-input" type="url" id="portfolio-url" placeholder="https://">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Sort order</label>
+            <input class="form-input" type="number" id="portfolio-sort" value="1">
+          </div>
+        </div>
+        <div style="display:flex; gap:12px; margin-top:20px;">
+          <button type="submit" class="btn btn-primary">Save</button>
+          <button type="button" class="btn btn-outline" id="portfolio-cancel">Clear / New Project</button>
+        </div>
+        <p class="admin-status" id="portfolio-status"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ---------- CLIENT LOGOS TAB ---------- -->
+  <div class="admin-panel" id="panel-logos">
+    <div class="admin-card">
+      <div class="admin-card__title">Client logos</div>
+      <div id="logos-list"></div>
+    </div>
+
+    <div class="admin-card">
+      <div class="admin-card__title" id="logos-form-title">Add a client logo</div>
+      <form id="logos-form">
+        <input type="hidden" id="logo-id">
+        <div class="admin-form-grid">
+          <div class="form-group">
+            <label class="form-label">Client / brand name</label>
+            <input class="form-input" type="text" id="logo-name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Website link (optional)</label>
+            <input class="form-input" type="url" id="logo-website" placeholder="https://">
+          </div>
+          <div class="form-group form-group--full">
+            <label class="form-label">Logo image</label>
+            <input class="form-input" type="file" id="logo-image" accept="image/*">
+            <img id="logo-image-preview" class="admin-thumb-preview" style="display:none;">
+            <input type="hidden" id="logo-image-url">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Sort order</label>
+            <input class="form-input" type="number" id="logo-sort" value="1">
+          </div>
+        </div>
+        <div style="display:flex; gap:12px; margin-top:20px;">
+          <button type="submit" class="btn btn-primary">Save</button>
+          <button type="button" class="btn btn-outline" id="logo-cancel">Clear / New Logo</button>
+        </div>
+        <p class="admin-status" id="logo-status"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-config.js"></script>
+<script src="admin.js?v=1"></script>
+</body>
+</html>

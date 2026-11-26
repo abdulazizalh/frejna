@@ -275,16 +275,18 @@
       <p class="section-desc"><span class="ar">مجموعة من المشاريع والأعمال الإبداعية التي نعمل على تطويرها وتنفيذها.</span><span class="en">A collection of the creative projects we're developing and delivering.</span></p>
     </div>
 
-    <div class="portfolio-filters">
-      <button class="filter-btn is-active" type="button"><span class="ar">الكل</span><span class="en">All</span></button>
-      <button class="filter-btn" type="button"><span class="ar">الهوية البصرية</span><span class="en">Branding</span></button>
-      <button class="filter-btn" type="button"><span class="ar">التصميم</span><span class="en">Design</span></button>
-      <button class="filter-btn" type="button"><span class="ar">فيديوهات الذكاء الاصطناعي</span><span class="en">AI Videos</span></button>
-      <button class="filter-btn" type="button"><span class="ar">المواقع</span><span class="en">Websites</span></button>
-      <button class="filter-btn" type="button"><span class="ar">النماذج التفاعلية</span><span class="en">Prototypes</span></button>
+    <div class="portfolio-filters" id="portfolio-filters">
+      <button class="filter-btn is-active" type="button" data-category="all"><span class="ar">الكل</span><span class="en">All</span></button>
+      <button class="filter-btn" type="button" data-category="branding"><span class="ar">الهوية البصرية</span><span class="en">Branding</span></button>
+      <button class="filter-btn" type="button" data-category="design"><span class="ar">التصميم</span><span class="en">Design</span></button>
+      <button class="filter-btn" type="button" data-category="ai-videos"><span class="ar">فيديوهات الذكاء الاصطناعي</span><span class="en">AI Videos</span></button>
+      <button class="filter-btn" type="button" data-category="websites"><span class="ar">المواقع</span><span class="en">Websites</span></button>
+      <button class="filter-btn" type="button" data-category="prototypes"><span class="ar">النماذج التفاعلية</span><span class="en">Prototypes</span></button>
     </div>
 
-    <div class="portfolio-empty">
+    <div class="portfolio-grid" id="portfolio-grid"></div>
+
+    <div class="portfolio-empty" id="portfolio-empty">
       <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/><circle cx="19" cy="5" r="1" fill="currentColor" stroke="none"/></svg>
       <div class="portfolio-empty__title"><span class="ar">نعمل حالياً على مشاريعنا الأولى</span><span class="en">We're currently working on our first projects</span></div>
       <p class="portfolio-empty__desc"><span class="ar">قريباً، ستشاهدون أعمالنا هنا.</span><span class="en">Our work will be showcased here soon.</span></p>
@@ -303,16 +305,16 @@
 
     <!-- Placeholder slots, built so a real client logo can later replace
          each slot's icon (same size/shape) without touching this design. -->
-    <div class="clients-visual">
+    <div class="clients-visual" id="clients-visual">
       <div class="client-slot"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><polygon points="12 2 20 7 20 17 12 22 4 17 4 7"/></svg></div>
       <div class="client-slot"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)"/></svg></div>
       <div class="client-slot"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6z"/></svg></div>
       <div class="client-slot"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.8"/></svg></div>
       <div class="client-slot"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 12c4-8 12-8 16 0-4 8-12 8-16 0z"/></svg></div>
-      <div class="client-slot client-slot--more">+</div>
+      <div class="client-slot client-slot--more" id="clients-more">+</div>
     </div>
 
-    <p class="clients-note"><span class="ar">العلامات أعلاه رموز توضيحية مؤقتة فقط، وستُستبدل بشعارات العملاء الحقيقيين تباعاً.</span><span class="en">The marks above are temporary placeholders and will be replaced with real client logos over time.</span></p>
+    <p class="clients-note" id="clients-note"><span class="ar">العلامات أعلاه رموز توضيحية مؤقتة فقط، وستُستبدل بشعارات العملاء الحقيقيين تباعاً.</span><span class="en">The marks above are temporary placeholders and will be replaced with real client logos over time.</span></p>
   </div>
 </section>
 
@@ -533,5 +535,25 @@
 </footer>
 
 <script src="js/main.js?v=5"></script>
+
+<!-- Live content (portfolio projects, client logos) managed from /admin -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/live-content.js?v=1"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    if (!window.FrejnaLive) return;
+    window.FrejnaLive.renderPortfolio(
+      document.getElementById("portfolio-grid"),
+      document.getElementById("portfolio-empty"),
+      document.getElementById("portfolio-filters")
+    );
+    window.FrejnaLive.renderClientLogos(
+      document.getElementById("clients-visual"),
+      document.getElementById("clients-more"),
+      document.getElementById("clients-note")
+    );
+  });
+</script>
 </body>
 </html>

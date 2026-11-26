@@ -137,7 +137,7 @@
       <h2 class="section-title"><span class="ar">الأسعار حسب مدة الفيديو</span><span class="en">Pricing by Video Length</span></h2>
     </div>
 
-    <div class="price-list">
+    <div class="price-list" id="pricing-main">
       <div class="price-row">
         <div>
           <div class="price-row__title">15 <span class="ar">ثانية</span><span class="en">Seconds</span></div>
@@ -262,5 +262,18 @@
 </footer>
 
 <script src="../js/main.js?v=5"></script>
+
+<!-- Live pricing (managed from /admin) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-config.js"></script>
+<script src="../js/live-content.js?v=1"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    if (!window.FrejnaLive) return;
+    window.FrejnaLive.renderPricing("ai-videos", {
+      main: document.getElementById("pricing-main")
+    }, "../index.html?service=ai-videos#contact");
+  });
+</script>
 </body>
 </html>

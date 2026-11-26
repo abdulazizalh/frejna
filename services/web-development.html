@@ -110,7 +110,7 @@
       <h2 class="section-title"><span class="ar">مواقع الأعمال وأسعارها</span><span class="en">Business Websites & Pricing</span></h2>
     </div>
 
-    <div class="price-list">
+    <div class="price-list" id="pricing-main">
       <div class="price-row">
         <div>
           <div class="price-row__title"><span class="ar">صفحة هبوط</span><span class="en">Landing Page</span></div>
@@ -139,7 +139,7 @@
       <h2 class="section-title"><span class="ar">ألعاب الويب وأسعارها</span><span class="en">Web Games & Pricing</span></h2>
     </div>
 
-    <div class="price-list">
+    <div class="price-list" id="pricing-games">
       <div class="price-row">
         <div>
           <div class="price-row__title"><span class="ar">لعبة بسيطة</span><span class="en">Simple Game</span></div>
@@ -168,7 +168,7 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         <span><span class="ar">إضافات</span><span class="en">Add-ons</span></span>
       </div>
-      <div class="addons__list">
+      <div class="addons__list" id="pricing-addons">
         <div class="addon-chip"><span class="ar">عربي + إنجليزي</span><span class="en">Arabic + English</span> <b>+25%</b></div>
         <div class="addon-chip"><span class="ar">صفحة إضافية</span><span class="en">Extra Page</span> <b>25 <span class="ar">د.ك</span><span class="en">KD</span></b></div>
         <div class="addon-chip"><span class="ar">بوابة دفع (K-Net)</span><span class="en">Payment Gateway (KNET)</span> <b>75 <span class="ar">د.ك</span><span class="en">KD</span></b></div>
@@ -251,5 +251,20 @@
 </footer>
 
 <script src="../js/main.js?v=5"></script>
+
+<!-- Live pricing (managed from /admin) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-config.js"></script>
+<script src="../js/live-content.js?v=1"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    if (!window.FrejnaLive) return;
+    window.FrejnaLive.renderPricing("web-development", {
+      main: document.getElementById("pricing-main"),
+      games: document.getElementById("pricing-games"),
+      addons: document.getElementById("pricing-addons")
+    }, "../index.html?service=web-development#contact");
+  });
+</script>
 </body>
 </html>
