@@ -287,27 +287,6 @@
     });
   }
 
-  /* ---------------- Hero illustration parallax ---------------- */
-
-  function initHeroParallax() {
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-
-    var hero = document.querySelector(".hero");
-    var visual = document.querySelector(".hero__visual");
-    if (!hero || !visual) return;
-
-    hero.addEventListener("mousemove", function (e) {
-      var rect = hero.getBoundingClientRect();
-      var px = (e.clientX - rect.left) / rect.width - 0.5;
-      var py = (e.clientY - rect.top) / rect.height - 0.5;
-      visual.style.transform = "translate(" + (px * -14).toFixed(1) + "px, " + (py * -14).toFixed(1) + "px)";
-    });
-
-    hero.addEventListener("mouseleave", function () {
-      visual.style.transform = "";
-    });
-  }
-
   document.addEventListener("DOMContentLoaded", function () {
     applyLang(getLang());
     initLangToggle();
@@ -318,6 +297,5 @@
     markActiveNav();
     initHeaderScroll();
     initTilt();
-    initHeroParallax();
   });
 })();
