@@ -896,6 +896,19 @@ html[dir="rtl"] .service-card__link svg { transform: rotate(180deg); }
   box-shadow: 0 0 0 3px rgba(30, 58, 110, 0.12);
 }
 
+.form-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234C5A72' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 15px;
+  padding-inline-end: 42px;
+  cursor: pointer;
+}
+html[dir="ltr"] .form-select { background-position: right 14px center; }
+html[dir="rtl"] .form-select { background-position: left 14px center; }
+
 .form-textarea { resize: vertical; min-height: 120px; }
 
 .form-error {
