@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body data-title-ar="فريجنا | Marketing • Tech • Design" data-title-en="FREJNA | Marketing • Tech • Design">
 
@@ -390,16 +390,23 @@
               data-ar="اختياري" data-en="Optional" data-target="placeholder">
           </div>
           <div class="form-group form-group--full">
-            <label class="form-label" for="service"><span class="ar">الخدمة المطلوبة</span><span class="en">Service Required</span><span class="req">*</span></label>
-            <select class="form-select" id="service" name="service" data-required>
-              <option value="" data-ar="اختر خدمة" data-en="Select a service">Select a service</option>
-              <option value="branding" data-ar="الهوية البصرية" data-en="Branding">Branding</option>
-              <option value="design" data-ar="التصميم" data-en="Designing">Designing</option>
-              <option value="ai-videos" data-ar="فيديوهات الذكاء الاصطناعي" data-en="AI Videos">AI Videos</option>
-              <option value="prototypes" data-ar="النماذج التفاعلية" data-en="Interactive Prototypes">Interactive Prototypes</option>
-              <option value="web-development" data-ar="تطوير المواقع" data-en="Website Development">Website Development</option>
-              <option value="other" data-ar="أخرى" data-en="Other">Other</option>
-            </select>
+            <label class="form-label" id="service-label"><span class="ar">الخدمة المطلوبة</span><span class="en">Service Required</span><span class="req">*</span></label>
+            <div class="custom-select" id="service-select">
+              <button type="button" class="form-select custom-select__trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="service-label">
+                <span class="custom-select__value" data-ar="اختر خدمة" data-en="Select a service">Select a service</span>
+                <svg class="custom-select__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <ul class="custom-select__panel" role="listbox">
+                <li class="custom-select__option is-selected" role="option" data-value="" data-ar="اختر خدمة" data-en="Select a service">Select a service</li>
+                <li class="custom-select__option" role="option" data-value="branding" data-ar="الهوية البصرية" data-en="Branding">Branding</li>
+                <li class="custom-select__option" role="option" data-value="design" data-ar="التصميم" data-en="Designing">Designing</li>
+                <li class="custom-select__option" role="option" data-value="ai-videos" data-ar="فيديوهات الذكاء الاصطناعي" data-en="AI Videos">AI Videos</li>
+                <li class="custom-select__option" role="option" data-value="prototypes" data-ar="النماذج التفاعلية" data-en="Interactive Prototypes">Interactive Prototypes</li>
+                <li class="custom-select__option" role="option" data-value="web-development" data-ar="تطوير المواقع" data-en="Website Development">Website Development</li>
+                <li class="custom-select__option" role="option" data-value="other" data-ar="أخرى" data-en="Other">Other</li>
+              </ul>
+              <input type="hidden" id="service" name="service" data-required value="">
+            </div>
           </div>
           <div class="form-group form-group--full">
             <label class="form-label" for="description"><span class="ar">وصف المشروع</span><span class="en">Project Description</span><span class="req">*</span></label>
@@ -501,6 +508,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=3"></script>
+<script src="js/main.js?v=4"></script>
 </body>
 </html>

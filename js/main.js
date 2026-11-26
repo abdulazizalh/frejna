@@ -89,6 +89,63 @@
     });
   }
 
+  /* ---------------- Custom select (styled dropdown) ---------------- */
+
+  function selectOption(wrap, option) {
+    var hiddenInput = wrap.querySelector("input[type=\"hidden\"]");
+    var valueEl = wrap.querySelector(".custom-select__value");
+    var options = wrap.querySelectorAll(".custom-select__option");
+
+    options.forEach(function (o) { o.classList.remove("is-selected"); });
+    option.classList.add("is-selected");
+
+    hiddenInput.value = option.getAttribute("data-value");
+    valueEl.setAttribute("data-ar", option.getAttribute("data-ar"));
+    valueEl.setAttribute("data-en", option.getAttribute("data-en"));
+    valueEl.textContent = getLang() === "ar" ? option.getAttribute("data-ar") : option.getAttribute("data-en");
+
+    var group = wrap.closest(".form-group");
+    if (group) group.classList.remove("has-error");
+  }
+
+  function closeCustomSelect(wrap) {
+    wrap.classList.remove("is-open");
+    wrap.querySelector(".custom-select__trigger").setAttribute("aria-expanded", "false");
+  }
+
+  function initCustomSelects() {
+    var wraps = document.querySelectorAll(".custom-select");
+    if (!wraps.length) return;
+
+    wraps.forEach(function (wrap) {
+      var trigger = wrap.querySelector(".custom-select__trigger");
+      var options = wrap.querySelectorAll(".custom-select__option");
+
+      trigger.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var isOpen = wrap.classList.toggle("is-open");
+        trigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      });
+
+      options.forEach(function (option) {
+        option.addEventListener("click", function () {
+          selectOption(wrap, option);
+          closeCustomSelect(wrap);
+        });
+      });
+    });
+
+    document.addEventListener("click", function (e) {
+      wraps.forEach(function (wrap) {
+        if (!wrap.contains(e.target)) closeCustomSelect(wrap);
+      });
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") wraps.forEach(closeCustomSelect);
+    });
+  }
+
   /* ---------------- Contact form ---------------- */
 
   function initContactForm() {
@@ -96,14 +153,14 @@
     if (!form) return;
 
     var status = form.querySelector(".form-status");
-    var serviceSelect = form.querySelector("#service");
+    var serviceWrap = form.querySelector("#service-select");
 
     // Pre-select service from ?service=branding style query params
     var params = new URLSearchParams(window.location.search);
     var preselect = params.get("service");
-    if (preselect && serviceSelect) {
-      var optionExists = Array.from(serviceSelect.options).some(function (o) { return o.value === preselect; });
-      if (optionExists) serviceSelect.value = preselect;
+    if (preselect && serviceWrap) {
+      var match = serviceWrap.querySelector('.custom-select__option[data-value="' + preselect + '"]');
+      if (match) selectOption(serviceWrap, match);
     }
 
     function setError(group, show) {
@@ -207,6 +264,7 @@
     initLangToggle();
     initMobileNav();
     initPortfolioFilters();
+    initCustomSelects();
     initContactForm();
     markActiveNav();
     initHeaderScroll();
